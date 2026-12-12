@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Create your personal portfolio website in 2 minutes with zero coding. Edit live, preview instantly, and download ready-to-host HTML."
+  />
+  <title>Portfolio Builder — Create Your Portfolio in 2 Minutes</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='24'%3EPB%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       PART 1 (TOP): YELLOW EDIT PANEL — NO CODING NEEDED
+  ========================================================== -->
+  <section class="editor-panel" aria-label="Portfolio Editor">
+    <div class="container">
+      <header class="editor-header">
+        <div class="editor-title-wrap">
+          <span class="editor-badge">No Coding Required</span>
+          <h1>Create Your Portfolio in 2 Minutes</h1>
+          <p class="editor-subtitle">
+            Fill in your details below and watch your portfolio update live underneath. Everything saves automatically!
+          </p>
+        </div>
+
+        <div class="editor-status-bar">
+          <span class="save-indicator" id="save-indicator" aria-live="polite">
+            <span class="save-dot" aria-hidden="true"></span>
+            Saved automatically
+          </span>
+          <button type="button" class="btn-link-sample" id="load-sample-btn">
+            Load Sample Example into Inputs
+          </button>
+        </div>
+      </header>
+
+      <div class="editor-grid">
+        <!-- Card 1: Personal Info & Links -->
+        <div class="editor-card">
+          <h2 class="editor-card-title">
+            <span class="step-num">1</span>
+            Your Details &amp; Links
+          </h2>
+
+          <div class="form-grid-two">
+            <div class="field">
+              <label for="input-name">Your Name</label>
+              <input
+                type="text"
+                id="input-name"
+                placeholder="e.g., Rachita Basu"
+                autocomplete="name"
+              />
+              <small class="help-text">Type your full name here</small>
+            </div>
+
+            <div class="field">
+              <label for="input-role">Your Role / Title</label>
+              <input
+                type="text"
+                id="input-role"
+                placeholder="e.g., Aspiring Data Analyst"
+              />
+              <small class="help-text">Write the job title or role you are aiming for</small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-about">Your About</label>
+            <textarea
+              id="input-about"
+              rows="4"
+              placeholder="Write 2–4 sentences about your background, strengths, and career goals..."
+            ></textarea>
+            <small class="help-text">Tell recruiters who you are and what kind of work excites you</small>
+          </div>
+
+          <div class="form-grid-three">
+            <div class="field">
+              <label for="input-email">Your Email</label>
+              <input
+                type="email"
+                id="input-email"
+                placeholder="e.g., rachita@example.com"
+                autocomplete="email"
+              />
+              <small class="help-text">Enter the email where recruiters can reach you</small>
+            </div>
+
+            <div class="field">
+              <label for="input-linkedin">Your LinkedIn Link</label>
+              <input
+                type="url"
+                id="input-linkedin"
+                placeholder="https://linkedin.com/in/your-name"
+              />
+              <small class="help-text">Paste your LinkedIn profile URL</small>
+            </div>
+
+            <div class="field">
+              <label for="input-github">Your GitHub Link</label>
+              <input
+                type="url"
+                id="input-github"
+                placeholder="https://github.com/your-username"
+              />
+              <small class="help-text">Paste your GitHub profile URL</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Skills -->
+        <div class="editor-card">
+          <h2 class="editor-card-title">
+            <span class="step-num">2</span>
+            Your Skills
+          </h2>
+
+          <div class="field">
+            <label for="input-skill">Add a Skill</label>
+            <div class="inline-input-row">
+              <input
+                type="text"
+                id="input-skill"
+                placeholder="e.g., Python, SQL, Java, Excel..."
+              />
+              <button type="button" class="btn-editor-add" id="add-skill-btn">
+                + Add Skill
+              </button>
+            </div>
+            <small class="help-text">Type one skill and click Add (or press Enter)</small>
+          </div>
+
+          <div class="editor-skills-list" id="editor-skills-list" aria-label="Added skills">
+            <!-- Skill pills rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Card 3: Projects -->
+        <div class="editor-card editor-card-full">
+          <h2 class="editor-card-title">
+            <span class="step-num">3</span>
+            Your Projects
+          </h2>
+
+          <div class="projects-editor-layout">
+            <form class="project-adder-form" id="project-adder-form" novalidate>
+              <div class="form-grid-two">
+                <div class="field">
+                  <label for="proj-name">Project Name</label>
+                  <input
+                    type="text"
+                    id="proj-name"
+                    placeholder="e.g., Sales Data Dashboard"
+                    required
+                  />
+                  <small class="help-text">Give your project a clear title</small>
+                </div>
+
+                <div class="field">
+                  <label for="proj-tech">Tech Used</label>
+                  <input
+                    type="text"
+                    id="proj-tech"
+                    placeholder="e.g., Python, Pandas, SQL"
+                  />
+                  <small class="help-text">Separate multiple tools with commas</small>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="proj-desc">Description</label>
+                <textarea
+                  id="proj-desc"
+                  rows="3"
+                  placeholder="Describe what the project does and what problem it solves..."
+                  required
+                ></textarea>
+                <small class="help-text">Briefly explain what you built and the outcome</small>
+              </div>
+
+              <div class="form-grid-two">
+                <div class="field">
+                  <label for="proj-demo">Live Demo Link</label>
+                  <input
+                    type="url"
+                    id="proj-demo"
+                    placeholder="https://your-demo-link.com"
+                  />
+                  <small class="help-text">Optional — leave blank if you only have GitHub</small>
+                </div>
+
+                <div class="field">
+                  <label for="proj-github">GitHub Link</label>
+                  <input
+                    type="url"
+                    id="proj-github"
+                    placeholder="https://github.com/user/project"
+                  />
+                  <small class="help-text">Paste the link to your project code</small>
+                </div>
+              </div>
+
+              <div class="project-form-footer">
+                <button type="submit" class="btn-editor-add" id="add-project-btn">
+                  + Add Project
+                </button>
+                <span class="form-hint-error" id="proj-error" role="alert" hidden></span>
+              </div>
+            </form>
+
+            <div class="added-projects-panel">
+              <h3 class="added-projects-heading">
+                Added Projects (<span id="project-count">0</span>)
+              </h3>
+              <div class="added-projects-list" id="editor-projects-list">
+                <!-- Added project items rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Big Action Buttons -->
+      <div class="editor-actions-bar">
+        <button type="button" class="btn-big btn-download" id="download-portfolio-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download My Portfolio
+        </button>
+
+        <button type="button" class="btn-big btn-reset" id="reset-portfolio-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          Reset / Start Fresh
+        </button>
+
+        <a href="#live-preview" class="btn-big btn-jump-preview">
+          Jump to Live Preview &darr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PART 2 (BOTTOM): LIVE PREVIEW OF THE PORTFOLIO
+  ========================================================== -->
+  <section class="preview-shell" id="live-preview" aria-label="Live Portfolio Preview">
+    <div class="preview-banner-bar">
+      <div class="container preview-banner-inner">
+        <div class="preview-banner-left">
+          <span class="live-dot" aria-hidden="true"></span>
+          <strong>Live Preview</strong>
+          <span class="sample-notice" id="sample-notice">
+            Showing sample portfolio (Rachita Basu) — type above to customize it with your own details!
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rendered Portfolio Root -->
+    <div class="portfolio-site" id="portfolio-preview">
+      <!-- Header / Hero -->
+      <header class="pf-header">
+        <div class="pf-container pf-header-inner">
+          <nav class="pf-nav" aria-label="Portfolio sections">
+            <span class="pf-brand" id="preview-brand">Rachita Basu</span>
+            <div class="pf-nav-links">
+              <a href="#preview-about">About</a>
+              <a href="#preview-skills">Skills</a>
+              <a href="#preview-projects">Projects</a>
+              <a href="#preview-contact">Contact</a>
+            </div>
+          </nav>
+
+          <div class="pf-hero">
+            <span class="pf-pill">Portfolio</span>
+            <h1 class="pf-name" id="preview-name">Rachita Basu</h1>
+            <p class="pf-role" id="preview-role">Aspiring Data Analyst &amp; Software Developer</p>
+            <div class="pf-hero-buttons">
+              <a
+                href="#"
+                class="pf-btn pf-btn-light"
+                id="preview-github-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View GitHub
+              </a>
+              <a
+                href="#"
+                class="pf-btn pf-btn-outline-light"
+                id="preview-linkedin-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- About Me -->
+      <section class="pf-section" id="preview-about">
+        <div class="pf-container">
+          <div class="pf-section-head">
+            <span class="pf-eyebrow">Introduction</span>
+            <h2>About Me</h2>
+          </div>
+          <div class="pf-about-card">
+            <p id="preview-about-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="pf-section pf-section-alt" id="preview-skills">
+        <div class="pf-container">
+          <div class="pf-section-head">
+            <span class="pf-eyebrow">Capabilities</span>
+            <h2>Skills</h2>
+          </div>
+          <div class="pf-skills-wrap" id="preview-skills-wrap">
+            <!-- Skill pills rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="pf-section" id="preview-projects">
+        <div class="pf-container">
+          <div class="pf-section-head">
+            <span class="pf-eyebrow">Portfolio Work</span>
+            <h2>Projects</h2>
+          </div>
+          <div class="pf-projects-grid" id="preview-projects-grid">
+            <!-- Project cards rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="pf-section pf-section-alt" id="preview-contact">
+        <div class="pf-container">
+          <div class="pf-section-head">
+            <span class="pf-eyebrow">Get In Touch</span>
+            <h2>Contact</h2>
+          </div>
+
+          <div class="pf-contact-grid">
+            <div class="pf-contact-info">
+              <h3>Let's Connect</h3>
+              <p>
+                Interested in working together or discussing a role? Reach out directly by email or send a message using
+                the form.
+              </p>
+              <div class="pf-email-box">
+                <span class="pf-email-label">Email</span>
+                <a href="#" class="pf-email-link" id="preview-email-link">rachita.basu@example.com</a>
+              </div>
+            </div>
+
+            <form class="pf-contact-form" id="preview-contact-form" novalidate>
+              <div class="pf-form-group">
+                <label for="pf-msg-name">Your Name</label>
+                <input type="text" id="pf-msg-name" placeholder="Enter your name" required />
+              </div>
+              <div class="pf-form-group">
+                <label for="pf-msg-email">Your Email</label>
+                <input type="email" id="pf-msg-email" placeholder="you@company.com" required />
+              </div>
+              <div class="pf-form-group">
+                <label for="pf-msg-body">Message</label>
+                <textarea id="pf-msg-body" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="pf-btn pf-btn-purple pf-btn-full">Send Message</button>
+
+              <p class="pf-form-error" id="preview-form-error" role="alert" hidden></p>
+              <div class="pf-form-thanks" id="preview-form-thanks" role="status" aria-live="polite" hidden>
+                <strong>Thank you!</strong> Your message has been sent. I will get back to you soon.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pf-footer">
+        <div class="pf-container">
+          <p>&copy; <span id="preview-year"></span> <span id="preview-footer-name">Rachita Basu</span>. Built with Portfolio Builder.</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
