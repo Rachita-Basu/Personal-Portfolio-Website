@@ -4,7 +4,7 @@ A no-code **Personal Portfolio Website Builder** where anyone can create, custom
 
 ## Live Demo
 
-- **Live Demo:** [View Live Demo](#) *(replace `#` with your GitHub Pages URL after deploying)*
+-Live Demo: https://rachita-basu.github.io/Personal-Portfolio-Website/
 
 ## Features
 
